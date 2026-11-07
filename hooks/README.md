@@ -1,6 +1,6 @@
 # hooks — 프롬프트 규칙의 기계적 승격
 
-문서 규칙은 잊히지만 훅은 잊혀도 강제된다. 아래는 실사고에서 나온 승격 예시 — 프로젝트의 `.claude/settings.json`에 병합해 쓴다.
+아래는 실사고에서 나온 보조 훅 예시다. 프로젝트의 `.claude/settings.json`에 병합해야 활성화된다. 훅은 셸 파서나 샌드박스가 아니므로 별칭·인코딩·다른 도구 호출까지 막는 보안 경계로 사용하지 않는다.
 
 ## 1. `git add -A` / `git add .` 차단 (PreToolUse)
 
@@ -24,7 +24,7 @@
 }
 ```
 
-`guard-git-add.mjs`는 stdin JSON의 `tool_input.command`에 `git add -A`·`git add .`·`git add --all`이 있으면 exit 2(차단)로 응답한다. 동봉된 스크립트 참조.
+`guard-git-add.mjs`는 stdin JSON의 `tool_input.command`에서 일반적인 일괄 staging 변형을 exit 2로 차단한다. JSON/스키마 오류와 과대 입력도 차단하며 입력 내용을 로그에 쓰지 않는다. 회귀 검증: `node --test tests/security.test.mjs`. 비밀 탐지는 별도의 Gitleaks CI를 사용한다.
 
 ## 2. 대량 삭제 커밋 차단 (pre-commit, git 훅)
 
