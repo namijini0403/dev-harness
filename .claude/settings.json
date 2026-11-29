@@ -1,5 +1,5 @@
 {
-  "_readme": "하네스 가드 훅 — 설명·한계는 .claude/hooks/README.md. 프로젝트에 기존 settings.json이 있으면 hooks.PreToolUse에 이 두 항목을 추가 병합한다(덮어쓰기 금지). run-node.sh가 node를 찾는다(fnm·nvm·Volta·기본 설치) — 못 찾으면 차단하고 이유를 알린다.",
+  "_readme": "하네스 가드 훅 — 설명·한계는 .claude/hooks/README.md. 프로젝트에 기존 settings.json이 있으면 hooks.PreToolUse에 이 세 항목을 추가 병합한다(덮어쓰기 금지). run-node.sh가 node를 찾는다(fnm·nvm·Volta·기본 설치) — 못 찾으면 차단하고 이유를 알린다. 배포 명령·MCP 배포 도구 직전엔 배포 전 보안 점검(guard-deploy)이 강제로 돈다.",
   "hooks": {
     "PreToolUse": [
       {
@@ -8,7 +8,17 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run-node.sh\" guard-bash.mjs",
-            "timeout": 20
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*[Dd]eploy.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run-node.sh\" guard-deploy.mjs",
+            "timeout": 120
           }
         ]
       },
