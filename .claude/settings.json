@@ -1,0 +1,27 @@
+{
+  "_readme": "하네스 가드 훅 — 설명·한계는 .claude/hooks/README.md. 프로젝트에 기존 settings.json이 있으면 hooks.PreToolUse에 이 두 항목을 추가 병합한다(덮어쓰기 금지). run-node.sh가 node를 찾는다(fnm·nvm·Volta·기본 설치) — 못 찾으면 차단하고 이유를 알린다.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run-node.sh\" guard-bash.mjs",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run-node.sh\" guard-write.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

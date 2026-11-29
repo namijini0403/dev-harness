@@ -18,7 +18,8 @@ docs/decisions/TEMPLATE.md    # 결정 로그 양식 (1결정 1파일, append-on
 .claude/skills/risk-review/   # 고위험 작업 전용 독립 검증 (blind reviewer + late-bound probe)
 .claude/skills/harness-keeper/# 하네스 부패 정리 (이력 분리·중복 통합·유령 자동화 검증)
 .claude/skills/public-ai-ux/  # 사용자 대면 AI 기능 — 공공 AI UI/UX 가이드라인(2026.11.20) 97개 기준, 의무 21개 증거 원장 + 검증기
-hooks/                        # 프롬프트 규칙의 기계적 승격 예시 (git add -A 차단 등)
+.claude/hooks/                # 가드 훅 (settings.json에 기본 연결): 일괄 add·훅 우회·비밀값 하드코딩·깨진 AI 원장 커밋 차단, 강제 푸시·광역 삭제·파괴적 DB 명령·결정 기록 고쳐 쓰기는 사용자 확인
+.claude/settings.json         # 가드 훅 연결 (기존 settings.json이 있으면 hooks 항목만 병합)
 docs/DESIGN.md                # 왜 이렇게 설계했는가 — 구 하네스 비판 + Dryforge/Veriloop 흡수·기각 근거
 docs/dryforge-bridge.md       # (옵트인) Dryforge 플러그인 ready→go를 쓸 때의 결합 규약 — delta 마커·정본 매핑·공공 AI 스펙 편입
 tests/                        # 훅·원장 검증기·하네스 참조 무결성 회귀 테스트 (node --test tests/*.test.mjs)
@@ -38,7 +39,7 @@ tests/                        # 훅·원장 검증기·하네스 참조 무결�
 
    기존 문서의 서술 중 **사용자 결정으로 보이는 것은 코드와 어긋나도 지우지 말고 유효한지 묻는다** — 문서가 코드보다 의도를 더 정확히 담고 있을 수 있다(코어 §1 "코드는 의도의 증거가 아니다").
 2. `docs/decisions/TEMPLATE.md`, `.claude/skills/{risk-review,harness-keeper}` 복사. 사용자 대면 AI 기능이 있거나 계획돼 있으면 `.claude/skills/public-ai-ux`도 복사하고, `references/ledger-template.md` → `docs/public-ai-ux-compliance.md`, 코어 §4에 원장 검증기 한 줄.
-3. `hooks/`에서 필요한 것만 `.claude/settings.json`·`.git/hooks/`에 병합.
+3. `.claude/hooks/`와 `.claude/settings.json` 복사(기존 settings.json이 있으면 `hooks.PreToolUse` 두 항목만 병합). 동작 확인: `echo '{"tool_input":{"command":"git add -A"}}' | bash .claude/hooks/run-node.sh guard-bash.mjs` → 차단 메시지 + 종료코드 2. node를 못 찾는다는 메시지면 PATH 등록 또는 `HARNESS_NODE` 설정. 선택적인 `.git/hooks` 예시(대량 삭제 커밋 차단 등)는 `.claude/hooks/README.md`.
 4. 코어 §3 위험 구역 표에 프로젝트 특화 항목(저장 키, 법적 게이트 등)을 추가.
 5. (옵트인) 큰 빌드에 Dryforge 플러그인을 쓸 계획이면 `docs/dryforge-bridge.md`도 복사하고, 처음 쓰기 전에 `.dryforge/status.json` = `{ "initialized": true }` + `.gitignore`에 `.dryforge/` (코어 재생성 방지).
 

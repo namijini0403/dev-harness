@@ -20,7 +20,7 @@ test('skills named in the core template exist', () => {
 });
 
 test('files the core template and bridge point to exist', () => {
-  for (const p of ['docs/decisions/TEMPLATE.md', 'docs/dryforge-bridge.md', 'docs/DESIGN.md', 'hooks/guard-git-add.mjs',
+  for (const p of ['docs/decisions/TEMPLATE.md', 'docs/dryforge-bridge.md', 'docs/DESIGN.md', '.claude/hooks/guard-bash.mjs', '.claude/hooks/guard-write.mjs', '.claude/hooks/run-node.sh',
     '.claude/skills/public-ai-ux/verifiers/check-ledger.mjs', '.claude/skills/public-ai-ux/references/ledger-template.md']) {
     assert.ok(existsSync(p), p);
   }
