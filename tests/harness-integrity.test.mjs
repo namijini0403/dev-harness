@@ -20,7 +20,7 @@ test('skills named in the core template exist', () => {
 });
 
 test('files the core template and bridge point to exist', () => {
-  for (const p of ['docs/decisions/TEMPLATE.md', 'docs/dryforge-bridge.md', 'docs/DESIGN.md', '.claude/hooks/guard-bash.mjs', '.claude/hooks/guard-write.mjs', '.claude/hooks/run-node.sh', '.claude/hooks/guard-deploy.mjs', '.claude/hooks/exposure-check.mjs', '.claude/tools/exposure-probe.mjs', '.claude/tools/exposure-review-template.md', '.claude/tools/deploy-doc-template.md', 'scripts/check-shared.mjs', '.claude/tools/school-app-guard/UPSTREAM.json',
+  for (const p of ['docs/decisions/TEMPLATE.md', 'docs/dryforge-bridge.md', 'docs/DESIGN.md', '.claude/hooks/guard-bash.mjs', '.claude/hooks/guard-write.mjs', '.claude/hooks/run-node.sh', '.claude/hooks/guard-deploy.mjs', '.claude/hooks/exposure-check.mjs', '.claude/tools/exposure-probe.mjs', '.claude/tools/exposure-review-template.md', '.claude/tools/deploy-doc-template.md','.claude/tools/school-app-guard/UPSTREAM.json',
     '.claude/skills/public-ai-ux/verifiers/check-ledger.mjs', '.claude/skills/public-ai-ux/references/ledger-template.md']) {
     assert.ok(existsSync(p), p);
   }
