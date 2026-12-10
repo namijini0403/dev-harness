@@ -14,13 +14,13 @@ test('every path in the README structure block exists', () => {
 
 test('skills named in the core template exist', () => {
   const core = readFileSync('CLAUDE.template.md', 'utf8');
-  const names = new Set([...core.matchAll(/`(risk-review|harness-keeper|public-ai-ux)` ?스킬|`(risk-review|harness-keeper|public-ai-ux)`/g)].map((m) => m[1] ?? m[2]));
-  assert.ok(names.size >= 3, 'skills referenced');
+  const names = new Set([...core.matchAll(/`(risk-review|harness-keeper|public-ai-ux|exposure-guard)` ?스킬|`(risk-review|harness-keeper|public-ai-ux|exposure-guard)`/g)].map((m) => m[1] ?? m[2]));
+  assert.ok(names.size >= 4, 'skills referenced');
   for (const n of names) assert.ok(existsSync(`.claude/skills/${n}/SKILL.md`), `core names missing skill: ${n}`);
 });
 
 test('files the core template and bridge point to exist', () => {
-  for (const p of ['docs/decisions/TEMPLATE.md', 'docs/dryforge-bridge.md', 'docs/DESIGN.md', '.claude/hooks/guard-bash.mjs', '.claude/hooks/guard-write.mjs', '.claude/hooks/run-node.sh', '.claude/hooks/guard-deploy.mjs', '.claude/tools/school-app-guard/UPSTREAM.json',
+  for (const p of ['docs/decisions/TEMPLATE.md', 'docs/dryforge-bridge.md', 'docs/DESIGN.md', '.claude/hooks/guard-bash.mjs', '.claude/hooks/guard-write.mjs', '.claude/hooks/run-node.sh', '.claude/hooks/guard-deploy.mjs', '.claude/hooks/exposure-check.mjs', '.claude/tools/exposure-probe.mjs', '.claude/tools/exposure-review-template.md', '.claude/tools/school-app-guard/UPSTREAM.json',
     '.claude/skills/public-ai-ux/verifiers/check-ledger.mjs', '.claude/skills/public-ai-ux/references/ledger-template.md']) {
     assert.ok(existsSync(p), p);
   }
